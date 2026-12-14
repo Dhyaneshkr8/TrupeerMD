@@ -1,4 +1,4 @@
-# trupperMD — Markdown & Screenshot Editor
+# TrupperMD — Markdown & Screenshot Editor
 
 A single-surface WYSIWYG markdown editor with screenshot annotation and PDF export.
 
