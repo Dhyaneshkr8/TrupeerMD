@@ -1,0 +1,47 @@
+{
+  "name": "@truppermd/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/server.ts",
+    "start": "NODE_ENV=production tsx src/server.ts",
+    "worker": "tsx src/worker/main.ts",
+    "typecheck": "tsc -p .",
+    "postinstall": "playwright install chromium-headless-shell || echo 'WARN: could not download Chromium; run: npx playwright install chromium-headless-shell'"
+  },
+  "dependencies": {
+    "@fastify/helmet": "^13.0.0",
+    "@fastify/multipart": "^10.1.10",
+    "@fastify/static": "^11.0.0",
+    "@truppermd/annotations": "0.1.0",
+    "@truppermd/doc-style": "0.1.0",
+    "@truppermd/highlight": "0.1.0",
+    "@truppermd/markdown": "0.1.0",
+    "@truppermd/shared": "0.1.0",
+    "better-sqlite3": "^13.2.0",
+    "fastify": "^5.12.9",
+    "file-type": "^22.3.0",
+    "hast-util-to-html": "^9.0.5",
+    "hast-util-to-string": "^3.0.1",
+    "pdf-lib": "^1.17.1",
+    "playwright": "1.66.0",
+    "rehype-sanitize": "^6.0.0",
+    "remark-rehype": "^11.1.2",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.0.0",
+    "yauzl": "^3.4.0",
+    "yazl": "^3.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/hast": "^3.0.4",
+    "@types/yauzl": "^2.10.3",
+    "@types/yazl": "^3.3.1",
+    "pdfjs-dist": "^6.5.438"
+  }
+}

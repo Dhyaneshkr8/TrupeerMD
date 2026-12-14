@@ -1,0 +1,4 @@
+{ "name": "@truppermd/doc-style", "version": "0.1.0", "private": true, "type": "module",
+  "exports": { ".": "./src/index.ts", "./document.css": "./src/document.css", "./tokens.css": "./src/tokens.css" },
+  "scripts": { "typecheck": "tsc -p ." },
+  "dependencies": { "inter-ui": "^4.1.1", "@fontsource/jetbrains-mono": "^5.2.0", "@fontsource/fraunces": "^5.2.0" } }

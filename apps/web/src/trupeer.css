@@ -1,0 +1,225 @@
+/*
+ * Trupeer design language (app chrome only; the document surface and the PDF keep their own --doc-* tokens).
+ * Sources: trupeer.ai marketing CSS and the app.trupeer.ai product shell, 2026 refresh ("Charline"):
+ *   - warm cream/beige neutrals: shell #f8f7f4, panel white, hairlines #ece8e0, active nav fill #f0ede8
+ *   - near-black actions #171717 with cream label #fffbf2, olive green #4c5d44 as the brand accent
+ *   - serif display type for greetings/titles, Inter for UI
+ *   - generous radii: nav items/buttons 12px, cards 16px, modals 24px
+ * Loaded after styles.css and before theme-dark.css, so the dark theme still wins where it overrides.
+ */
+:root {
+  --bg-canvas: #fafaf9;
+  --bg-subtle: #f8f7f4; /* the beige app shell: sidebar + frame around the content panel */
+  --bg-hover: #f0ede8;
+  --line: #ece8e0;
+  --line-strong: rgba(23, 23, 23, 0.14);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --btn-primary: #171717;
+  --btn-primary-hover: #303030;
+  --btn-primary-ink: #fffbf2;
+  --btn-secondary: #f0ede8;
+  --btn-secondary-hover: #e7e3da;
+
+  --nav-active: #f0ede8;
+  --nav-active-line: #ece8e0;
+
+  /* "Extension" green: success / info chips */
+  --ok-ink: #446229;
+  --ok-fill: #f4f8ed;
+  --ok-line: #cde3b3;
+
+  --shadow-float: 0 1px 2px rgba(23, 23, 23, 0.06), 0 8px 24px rgba(23, 23, 23, 0.08);
+  --shadow-dialog: 0 24px 64px rgba(23, 23, 23, 0.16), 0 2px 8px rgba(23, 23, 23, 0.06);
+}
+
+/* ── Shell: beige frame, white rounded content panel ─────────────────────────────────────── */
+.app {
+  background: var(--bg-subtle);
+}
+.sidebar {
+  background: var(--bg-subtle);
+  border-right: 0;
+}
+.brand {
+  padding: 18px 18px 14px;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+.sidebar-actions {
+  padding: 2px 14px 14px;
+}
+.sidebar-foot {
+  border-top: 0;
+  color: var(--ink-3);
+}
+
+@media (min-width: 861px) {
+  .main,
+  .side-panel {
+    margin: 8px 8px 8px 0;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--bg-canvas);
+    overflow: hidden;
+  }
+  .side-panel {
+    margin-left: 0;
+    background: var(--bg-page);
+  }
+}
+
+/* ── Navigation rows: 12px radius, beige fill + hairline when active ───────────────────────── */
+.doc-list {
+  padding: 4px 10px;
+}
+.doc-item {
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  margin-bottom: 2px;
+}
+.doc-item a {
+  padding: 9px 10px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.doc-item:hover {
+  background: color-mix(in srgb, var(--nav-active) 60%, transparent);
+}
+.doc-item.is-active {
+  background: var(--nav-active);
+  border-color: var(--nav-active-line);
+}
+.doc-item.is-active a {
+  color: var(--ink);
+  font-weight: 500;
+}
+.doc-item.is-active svg {
+  color: var(--accent);
+}
+
+.sidebar-tabs {
+  margin: 0 14px 8px;
+}
+.sidebar-tabs button {
+  width: 34px;
+  height: 30px;
+  border-radius: var(--radius-md);
+}
+.sidebar-tabs button.is-active {
+  background: var(--nav-active);
+  box-shadow: inset 0 0 0 1px var(--nav-active-line);
+  color: var(--ink);
+}
+
+/* ── Buttons: near-black primary, soft grey secondary, 12px radius ─────────────────────────── */
+.btn {
+  border-radius: var(--radius-md);
+}
+.btn-md {
+  height: 36px;
+  padding: 0 14px;
+}
+.btn-sm {
+  height: 34px;
+  padding: 0 12px;
+}
+.btn-primary {
+  background: var(--btn-primary);
+  color: var(--btn-primary-ink);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--btn-primary-hover);
+}
+.btn-secondary {
+  background: var(--btn-secondary);
+  border-color: var(--line);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--btn-secondary-hover);
+}
+.icon-btn {
+  border-radius: var(--radius-md);
+}
+
+/* ── Top bar, tabs ───────────────────────────────────────────────────────────────────────────── */
+.topbar {
+  height: 56px;
+  background: var(--bg-canvas);
+}
+.topbar-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.tabbar {
+  background: var(--bg-subtle);
+}
+.tab {
+  border-radius: 10px 10px 0 0;
+}
+.tab.is-active {
+  background: var(--bg-canvas);
+}
+
+/* ── Surfaces: menus 16px, dialogs 24px, inputs 12px ───────────────────────────────────────── */
+.menu {
+  border-color: var(--line);
+  border-radius: var(--radius-lg);
+  padding: 6px;
+}
+.menu-item {
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: var(--ink);
+  text-decoration: none; /* download items are anchors */
+}
+.dialog {
+  border-radius: var(--radius-xl);
+  padding: 26px 28px;
+}
+.dialog-head h2,
+.empty-state h1 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+.input {
+  height: 36px;
+  border-radius: var(--radius-md);
+}
+.banner {
+  border-radius: var(--radius-md);
+}
+.sheet {
+  border-radius: var(--radius-lg);
+  border-color: var(--line);
+  box-shadow: 0 1px 2px rgba(23, 23, 23, 0.04);
+}
+.empty-state h1 {
+  font-size: 30px;
+}
+
+/* Success / info chips use the product's green family */
+.status-chip .dot {
+  background: var(--success);
+}
+
+/* Brand mark: the dark-on-light icon in the light theme, the light-on-dark one in the dark theme */
+.brand-logo {
+  display: block;
+  flex: none;
+}
+.brand-logo-dark,
+:root[data-theme='dark'] .brand-logo-light {
+  display: none;
+}
+:root[data-theme='dark'] .brand-logo-dark {
+  display: block;
+}

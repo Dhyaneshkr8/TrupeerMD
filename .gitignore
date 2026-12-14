@@ -1,0 +1,14 @@
+node_modules
+dist
+/data
+test-results
+playwright-report
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+coverage
+/tmp
+.playwright-mcp
+.claude/settings.local.json

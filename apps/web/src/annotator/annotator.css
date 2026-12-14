@@ -1,0 +1,418 @@
+/* Screenshot annotator (full-viewport modal). */
+.ann-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 26, 22, 0.55);
+  z-index: 800;
+  animation: ann-fade var(--dur) var(--ease);
+}
+.ann-root {
+  position: fixed;
+  inset: 0;
+  z-index: 801;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+  font-family: var(--font-ui);
+  color: var(--ink);
+}
+.ann-editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+@keyframes ann-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Top chrome */
+.ann-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px 0;
+  pointer-events: none;
+}
+.ann-toolbar,
+.ann-cropbar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+  background: var(--bg-page);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  padding: 5px 6px;
+  animation: ann-fade var(--dur) var(--ease);
+}
+.ann-toolbar {
+  width: max-content;
+}
+.ann-group {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.ann-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--line);
+  margin: 0 6px;
+  flex: none;
+}
+.ann-spacer {
+  flex: 1;
+  min-width: 8px;
+}
+.ann-toolbar .icon-btn:focus-visible,
+.ann-toolbar button:focus-visible,
+.ann-cropbar button:focus-visible,
+.ann-colors label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Colour swatches */
+.ann-colors {
+  gap: 4px;
+  padding: 0 2px;
+}
+.swatch {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(28, 26, 22, 0.2);
+  background: var(--sw);
+  cursor: pointer;
+  padding: 0;
+  flex: none;
+  transition: transform var(--dur) var(--ease);
+}
+.swatch:hover:not(:disabled):not(.is-disabled) {
+  transform: scale(1.1);
+}
+.swatch[aria-checked='true'],
+.swatch.custom.is-custom {
+  box-shadow:
+    0 0 0 2px var(--bg-page),
+    0 0 0 4px var(--accent);
+}
+.swatch:disabled,
+.swatch.is-disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.swatch.is-disabled {
+  filter: grayscale(1);
+}
+.swatch.is-disabled input {
+  cursor: default;
+  pointer-events: none;
+}
+.swatch.custom {
+  background: conic-gradient(#e5484d, #fcce58, #4c9a52, #2f6feb, #a855f7, #e5484d);
+  overflow: hidden;
+}
+.swatch.custom input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
+
+/* Size / style menus */
+.ann-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font: 500 13px var(--font-ui);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ann-menu-btn:hover:not(:disabled),
+.ann-menu-btn[data-state='open'] {
+  background: var(--bg-hover);
+  color: var(--ink);
+}
+.ann-menu-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ann-menu-val {
+  min-width: 8px;
+  text-align: left;
+}
+.ann-menu-val.wide {
+  min-width: 52px;
+}
+.size-glyph {
+  display: inline-block;
+  width: 16px;
+  border-radius: 4px;
+  background: currentColor;
+}
+.ann-menu {
+  z-index: 1100;
+}
+.ann-menu .menu-item kbd {
+  margin-left: 12px;
+}
+.ann-zoom {
+  min-width: 50px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font: 500 12.5px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.ann-zoom:hover {
+  background: var(--bg-hover);
+  color: var(--ink);
+}
+.dirty-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--butter);
+}
+
+/* Crop bar */
+.ann-cropbar {
+  gap: 8px;
+  padding: 4px 6px 4px 4px;
+}
+.ann-seg {
+  display: flex;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+.ann-seg button {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-2);
+  font: 500 12.5px var(--font-ui);
+  cursor: pointer;
+}
+.ann-seg button.is-on {
+  background: var(--bg-page);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+}
+.ann-dims {
+  font: 500 12.5px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  min-width: 96px;
+  text-align: center;
+}
+
+/* Canvas */
+.ann-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  outline: none;
+  touch-action: none;
+}
+.ann-viewport:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.ann-viewport.is-panning .stage-ui {
+  cursor: grab !important;
+}
+.ann-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.25),
+    0 20px 60px rgba(0, 0, 0, 0.3);
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #eee 25%, transparent 25%), linear-gradient(-45deg, #eee 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #eee 75%), linear-gradient(-45deg, transparent 75%, #eee 75%);
+  background-size: 16px 16px;
+  background-position:
+    0 0,
+    0 8px,
+    8px -8px,
+    -8px 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ann-stage > svg,
+.stage-html,
+.stage-editor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.stage-base,
+.stage-html,
+.stage-editor {
+  pointer-events: none;
+}
+.stage-ui {
+  touch-action: none;
+  overflow: visible !important;
+}
+.tool-select .stage-ui {
+  cursor: default;
+}
+.redact-pending {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.08);
+}
+.redact-pending.mode-pixelate {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* Selection UI (SVG, sizes are scaled from screen px by the component) */
+.sel-outline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+.handle {
+  fill: #fff;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.crop-dim {
+  fill: rgba(16, 15, 12, 0.6);
+}
+.crop-frame {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.crop-thirds line {
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.crop-handle {
+  fill: #fff;
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.crop-readout rect {
+  fill: rgba(28, 26, 22, 0.82);
+}
+.crop-readout text {
+  fill: #fff;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inline text editor */
+.stage-editor .text-editor {
+  position: absolute;
+  pointer-events: auto;
+  margin: 0;
+  border: 0;
+  outline: 1.5px dashed var(--accent);
+  outline-offset: 2px;
+  resize: none;
+  overflow: hidden;
+  white-space: pre;
+  box-sizing: border-box;
+  letter-spacing: normal;
+  font-kerning: normal;
+}
+
+/* Loading / error */
+.ann-state {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-page);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-dialog);
+  padding: 24px 28px;
+  max-width: 420px;
+  text-align: center;
+  font-size: 14px;
+}
+.ann-state p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.spin {
+  animation: ann-spin 0.9s linear infinite;
+  color: var(--accent);
+}
+@keyframes ann-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ann-confirm-overlay {
+  z-index: 1200;
+}
+.ann-confirm {
+  z-index: 1201;
+  width: min(440px, calc(100vw - 32px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .ann-backdrop,
+  .ann-toolbar,
+  .ann-cropbar {
+    animation: none;
+  }
+}
+
+/* Rubber-band selection and multi-selection outlines */
+.marquee {
+  fill: color-mix(in srgb, var(--accent) 12%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.sel-member { stroke-dasharray: none; opacity: 0.75; }
+.sel-group { stroke-dasharray: 6 4; }

@@ -1,0 +1,51 @@
+/* Trupeer-native design tokens (extracted from trupeer.ai / app.trupeer.ai CSS). */
+:root {
+  --bg-canvas: #f5f1e9;
+  --bg-page: #fffffc;
+  --bg-subtle: #fffbf2;
+  --bg-hover: #f3ece0;
+  --line: #ededed;
+  --line-strong: rgba(26, 26, 26, 0.15);
+
+  --ink: #1c1a16;
+  --ink-2: #59554e;
+  --ink-3: #8a857e;
+  --ink-4: #c2bdb4;
+
+  --accent: #4c5d44;
+  --accent-hover: #3f4e38;
+  --accent-soft: #dae9c4;
+  --accent-softer: #e5f0d7;
+  --accent-ink: #ffffff;
+
+  --rose: #884f4e;
+  --rose-soft: #f8ebe7;
+  --butter: #fcce58;
+
+  --success: #16a34a;
+  --error: #dc2626;
+  --error-soft: #fef1f1;
+  --caution: #c2410c;
+  --caution-soft: #fff7ed;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-float: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-dialog: 0 20px 44px rgba(0, 0, 0, 0.1), 0 79px 79px rgba(0, 0, 0, 0.06), 0 178px 107px rgba(0, 0, 0, 0.04);
+
+  --font-ui: 'Inter', 'Inter var', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0ms;
+  }
+}

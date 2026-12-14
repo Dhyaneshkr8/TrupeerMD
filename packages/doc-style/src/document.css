@@ -1,0 +1,283 @@
+/*
+ * Document content typography — the SINGLE stylesheet for document content, used by the editor
+ * surface (.doc-content on the ProseMirror root) and by the print HTML (.doc-content on <main>).
+ * Print adds only pagination rules on top (apps/server/src/render/printCss.ts).
+ *
+ * Units are px so editor and print lay out identically at 96 CSS px/inch.
+ * Do NOT use font-feature-settings here: it makes Chromium drop glyphs from the PDF text layer.
+ */
+.doc-content {
+  --doc-ink: #1c1a16;
+  --doc-ink-2: #59554e;
+  --doc-muted: #8a857e;
+  --doc-line: #e7e3d8;
+  --doc-accent: #4c5d44;
+  --doc-link: #3d6d07;
+  --doc-code-bg: #f7f5f0;
+  --doc-quote-bg: #f2f6ea;
+  --doc-quote-rule: #87a860;
+  color: var(--doc-ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  text-rendering: geometricPrecision;
+  overflow-wrap: break-word;
+  tab-size: 4;
+}
+
+.doc-content h1,
+.doc-content h2,
+.doc-content h3,
+.doc-content h4,
+.doc-content h5,
+.doc-content h6 {
+  color: #141310;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.doc-content h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 0 0 16px;
+  font-weight: 700;
+}
+.doc-content h2 {
+  font-size: 21px;
+  line-height: 1.3;
+  margin: 30px 0 10px;
+}
+.doc-content h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  margin: 24px 0 8px;
+}
+.doc-content h4,
+.doc-content h5,
+.doc-content h6 {
+  font-size: 15px;
+  margin: 18px 0 6px;
+}
+
+.doc-content p {
+  margin: 0 0 12px;
+}
+.doc-content a {
+  color: var(--doc-link);
+  text-decoration: underline;
+  text-decoration-color: rgba(61, 109, 7, 0.35);
+  text-underline-offset: 2px;
+}
+.doc-content strong {
+  font-weight: 600;
+}
+.doc-content em {
+  font-style: italic;
+}
+.doc-content del,
+.doc-content s {
+  color: var(--doc-ink-2);
+}
+
+.doc-content hr {
+  border: 0;
+  border-top: 1px solid var(--doc-line);
+  margin: 24px 0;
+}
+
+.doc-content blockquote {
+  margin: 14px 0;
+  padding: 10px 16px;
+  border-left: 3px solid var(--doc-quote-rule);
+  background: var(--doc-quote-bg);
+  color: #2e3a28;
+  border-radius: 0 8px 8px 0;
+}
+.doc-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.doc-content ul,
+.doc-content ol {
+  margin: 0 0 12px;
+  padding-left: 26px;
+}
+.doc-content li {
+  margin: 3px 0;
+}
+.doc-content li > p {
+  margin: 0 0 4px;
+}
+.doc-content li > ul,
+.doc-content li > ol {
+  margin: 4px 0 4px;
+}
+
+/* GFM task lists (remark-rehype output: li.task-list-item > input[type=checkbox]) */
+.doc-content ul.contains-task-list {
+  list-style: none;
+  padding-left: 4px;
+}
+.doc-content li.task-list-item input[type='checkbox'] {
+  margin: 0 8px 0 0;
+  vertical-align: -1px;
+  width: 13px;
+  height: 13px;
+  accent-color: var(--doc-accent);
+}
+
+/* Inline code */
+.doc-content code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.86em;
+  background: var(--doc-code-bg);
+  border: 1px solid var(--doc-line);
+  border-radius: 4px;
+  padding: 1px 4px;
+  overflow-wrap: break-word;
+}
+
+/* Fenced code */
+.doc-content pre {
+  margin: 12px 0 14px;
+  padding: 12px 14px;
+  background: var(--doc-code-bg);
+  border: 1px solid var(--doc-line);
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  tab-size: 4;
+}
+.doc-content pre code {
+  border: 0;
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+/* Plain markdown images (external, not screenshots) never overflow the column */
+.doc-content p img,
+.doc-content li img,
+.doc-content td img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tables */
+.doc-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 16px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.doc-content th,
+.doc-content td {
+  border: 1px solid var(--doc-line);
+  padding: 6px 9px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.doc-content th {
+  background: #f6f3ec;
+  font-weight: 600;
+}
+.doc-content td code,
+.doc-content th code {
+  font-size: 0.88em;
+}
+
+/* Figures (screenshots) */
+.doc-content figure.shot {
+  position: relative;
+  margin: 12px auto 16px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(28, 26, 22, 0.1);
+  background: #fff;
+}
+
+/*
+ * Code highlighting — Lezer `classHighlighter` token classes. The editor's CodeMirror and the
+ * print highlighter both emit these classes, so code colours are identical on screen and in PDF.
+ */
+.doc-content .tok-keyword,
+.doc-content .tok-controlKeyword,
+.doc-content .tok-operatorKeyword,
+.doc-content .tok-definitionKeyword,
+.doc-content .tok-moduleKeyword {
+  color: #a3376a;
+}
+.doc-content .tok-string,
+.doc-content .tok-string2,
+.doc-content .tok-special.tok-string {
+  color: #3d6d07;
+}
+.doc-content .tok-number,
+.doc-content .tok-bool,
+.doc-content .tok-atom {
+  color: #b45309;
+}
+.doc-content .tok-comment,
+.doc-content .tok-lineComment,
+.doc-content .tok-blockComment,
+.doc-content .tok-meta {
+  color: #6f6a62; /* AA (≥4.5:1) on the code background */
+  font-style: italic;
+}
+.doc-content .tok-typeName,
+.doc-content .tok-className,
+.doc-content .tok-namespace {
+  color: #2f6feb;
+}
+.doc-content .tok-propertyName,
+.doc-content .tok-attributeName {
+  color: #4c5d44;
+}
+.doc-content .tok-variableName.tok-definition,
+.doc-content .tok-function {
+  color: #7c3aed;
+}
+.doc-content .tok-tagName,
+.doc-content .tok-heading {
+  color: #884f4e;
+}
+.doc-content .tok-operator,
+.doc-content .tok-punctuation {
+  color: #59554e;
+}
+.doc-content .tok-invalid {
+  color: #dc2626;
+}
+
+/* Screenshot = baked base raster + vector overlay in the same box (editor and print share this). */
+.doc-content figure.shot > img.shot-base {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.doc-content figure.shot > svg.shot-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.doc-content figure.shot.alpha {
+  background: transparent;
+  box-shadow: none;
+}
+.doc-content .shot-missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  margin: 12px 0 16px;
+  border: 1px dashed #d6d0c2;
+  border-radius: 6px;
+  color: var(--doc-ink-2); /* AA contrast on the dashed placeholder in both themes */
+  font-size: 13px;
+  background: #fbf9f4;
+}

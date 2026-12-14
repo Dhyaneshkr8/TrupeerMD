@@ -1,0 +1,40 @@
+{
+  "name": "truppermd",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Markdown & screenshot editor with non-destructive annotations and deterministic PDF export",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm:dev -w @truppermd/server\" \"npm:dev -w @truppermd/web\"",
+    "build": "npm run build -w @truppermd/web",
+    "start": "npm run build && npm run start -w @truppermd/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run --project unit",
+    "test:pdf": "vitest run --project pdf",
+    "test:all": "vitest run",
+    "e2e": "playwright test",
+    "loadtest": "tsx scripts/loadtest.ts",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "^22.15.0",
+    "concurrently": "^10.1.0",
+    "prettier": "^3.6.0",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.2.0": true,
+    "esbuild@0.28.2": true
+  }
+}

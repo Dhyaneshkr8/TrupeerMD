@@ -1,0 +1,160 @@
+/*
+ * Dark theme = VS Code "Dark+". Only the app's chrome/editor surface: the PDF renderer builds its own
+ * HTML from doc-style/document.css and never loads this file, so exports are always light.
+ */
+:root[data-theme='dark'] {
+  --bg-canvas: #1e1e1e; /* editor.background */
+  --bg-page: #252526; /* editorWidget / menus / dialogs */
+  --bg-subtle: #252526; /* sideBar.background */
+  --bg-hover: #2a2d2e; /* list.hoverBackground */
+  --line: #333333;
+  --line-strong: #454545; /* widget.border */
+
+  --ink: #d4d4d4; /* foreground */
+  --ink-2: #bdbdbd;
+  --ink-3: #a0a0a0; /* descriptionForeground-ish */
+  --ink-4: #5a5a5a;
+
+  --accent: #3794ff; /* textLink / focusBorder family */
+  --accent-hover: #5aa9ff;
+  --accent-soft: #264f78; /* editor.selectionBackground */
+  --accent-softer: #04395e; /* list.activeSelectionBackground (focused) */
+  --accent-ink: #ffffff;
+
+  --rose: #f48771;
+  --rose-soft: #4b2a26;
+  --butter: #cca700;
+  --success: #89d185;
+  --error: #f48771;
+  --error-soft: #3a2321;
+  --caution: #cca700;
+  --caution-soft: #3a3320;
+
+  --btn-primary: #0e639c;
+  --btn-primary-hover: #1177bb;
+  --btn-primary-ink: #ffffff;
+  --btn-secondary: #37373d;
+  --btn-secondary-hover: #45454b;
+  --nav-active: #37373d;
+  --nav-active-line: transparent;
+  --radius-xl: 24px;
+
+  --shadow-float: 0 2px 8px rgba(0, 0, 0, 0.6);
+  --shadow-dialog: 0 0 8px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Document content (editor surface only) */
+:root[data-theme='dark'] .doc-content {
+  --doc-ink: #d4d4d4;
+  --doc-ink-2: #bdbdbd;
+  --doc-muted: #8c8c8c;
+  --doc-line: #3c3c3c;
+  --doc-accent: #3794ff;
+  --doc-link: #3794ff;
+  --doc-code-bg: #2d2d2d;
+  --doc-quote-bg: #252526;
+  --doc-quote-rule: #569cd6;
+}
+:root[data-theme='dark'] .doc-content :is(h1, h2, h3, h4, h5, h6) { color: #e8e8e8; }
+:root[data-theme='dark'] .doc-content a { text-decoration-color: rgba(55, 148, 255, 0.45); }
+:root[data-theme='dark'] .doc-content blockquote { color: #c8c8c8; }
+:root[data-theme='dark'] .doc-content th { background: #2d2d2d; }
+:root[data-theme='dark'] .doc-content figure.shot { background: #2d2d2d; box-shadow: 0 0 0 1px #3c3c3c; }
+:root[data-theme='dark'] .doc-content .shot-missing { background: #252526; border-color: #454545; }
+/* Syntax: VS Code Dark+ token colours */
+:root[data-theme='dark'] .doc-content :is(.tok-keyword, .tok-moduleKeyword, .tok-definitionKeyword, .tok-operatorKeyword) { color: #569cd6; }
+:root[data-theme='dark'] .doc-content .tok-controlKeyword { color: #c586c0; }
+:root[data-theme='dark'] .doc-content :is(.tok-string, .tok-string2, .tok-special.tok-string) { color: #ce9178; }
+:root[data-theme='dark'] .doc-content :is(.tok-number, .tok-bool, .tok-atom) { color: #b5cea8; }
+:root[data-theme='dark'] .doc-content :is(.tok-comment, .tok-lineComment, .tok-blockComment, .tok-meta) { color: #6a9955; }
+:root[data-theme='dark'] .doc-content :is(.tok-typeName, .tok-className, .tok-namespace) { color: #4ec9b0; }
+:root[data-theme='dark'] .doc-content :is(.tok-propertyName, .tok-attributeName) { color: #9cdcfe; }
+:root[data-theme='dark'] .doc-content :is(.tok-variableName.tok-definition, .tok-function) { color: #dcdcaa; }
+:root[data-theme='dark'] .doc-content :is(.tok-tagName, .tok-heading) { color: #569cd6; }
+:root[data-theme='dark'] .doc-content :is(.tok-operator, .tok-punctuation) { color: #d4d4d4; }
+:root[data-theme='dark'] .doc-content .tok-invalid { color: #f44747; }
+
+/* App chrome */
+:root[data-theme='dark'] .sheet { background: #1e1e1e; border-color: #2b2b2b; }
+:root[data-theme='dark'] .topbar { background: #252526; }
+:root[data-theme='dark'] .btn-primary { background: #0e639c; color: #fff; }
+:root[data-theme='dark'] .btn-primary:hover:not(:disabled) { background: #1177bb; }
+:root[data-theme='dark'] .dialog-overlay { background: rgba(0, 0, 0, 0.55); }
+:root[data-theme='dark'] kbd { background: #333333; border-color: #4a4a4a; color: #d4d4d4; }
+:root[data-theme='dark'] .btn-danger { background: #a1260d; }
+:root[data-theme='dark'] .btn-danger:hover:not(:disabled) { background: #c42e10; }
+
+/* Editor surface */
+:root[data-theme='dark'] .milkdown {
+  --crepe-color-surface: #252526;
+  --crepe-color-inline-area: #2d2d2d;
+  --crepe-shadow-2: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+:root[data-theme='dark'] .ink-image { box-shadow: 0 0 0 1px #3c3c3c; }
+:root[data-theme='dark'] .md-marker { color: #6e7681; }
+
+/* Tooltips are inverse-coloured in light mode (ink background); in dark they become a VS Code hover widget. */
+:root[data-theme='dark'] .tooltip { background: #3c3c3c; color: #d4d4d4; border: 1px solid #454545; }
+:root[data-theme='dark'] .tooltip kbd { background: #2b2b2b; border-color: #555; color: #d4d4d4; }
+:root[data-theme='dark'] .banner { border-color: #5a4a1a; }
+:root[data-theme='dark'] .banner.info { border-color: var(--accent-soft); }
+
+/* Image block overlays that used light fills */
+:root[data-theme='dark'] .doc-content .ink-image figure.shot.alpha {
+  background-color: #2d2d2d;
+  background-image:
+    linear-gradient(45deg, #383838 25%, transparent 25%),
+    linear-gradient(-45deg, #383838 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #383838 75%),
+    linear-gradient(-45deg, transparent 75%, #383838 75%);
+  box-shadow: 0 0 0 1px #3c3c3c;
+}
+:root[data-theme='dark'] .ink-image-toolbar { background: rgba(37, 37, 38, 0.96); }
+:root[data-theme='dark'] .ink-alt-badge { background: rgba(58, 51, 32, 0.95); border-color: rgba(204, 167, 0, 0.4); }
+:root[data-theme='dark'] .ink-upload { background: #2d2d2d; box-shadow: 0 0 0 1px #3c3c3c; }
+:root[data-theme='dark'] .ink-upload-scrim { background: rgba(30, 30, 30, 0.5); }
+:root[data-theme='dark'] .ink-upload[data-status='error'] .ink-upload-scrim { background: rgba(30, 30, 30, 0.85); }
+:root[data-theme='dark'] .ink-replace-progress { background: rgba(30, 30, 30, 0.7); }
+:root[data-theme='dark'] .ink-image-chip { background: #252526; border-color: #454545; }
+:root[data-theme='dark'] .ink-image-skeleton { background: linear-gradient(90deg, #2d2d2d, #333333, #2d2d2d); background-size: 200% 100%; }
+:root[data-theme='dark'] .milkdown .milkdown-code-block { background: #1e1e1e; border-color: #3c3c3c; }
+
+/* Tabs */
+:root[data-theme='dark'] .tabbar { background: #252526; border-bottom-color: #2b2b2b; }
+:root[data-theme='dark'] .tab { color: #969696; }
+:root[data-theme='dark'] .tab:hover { background: #2d2d2d; color: #d4d4d4; }
+:root[data-theme='dark'] .tab.is-active { background: #1e1e1e; color: #ffffff; box-shadow: inset 0 0 0 1px #2b2b2b; }
+:root[data-theme='dark'] .tab.is-active::before { background: #007acc; }
+
+/* Search highlights: a translucent amber under the default text colour fails AA on dark surfaces. */
+:root[data-theme='dark'] .search-snippet mark {
+  background: #5a4a12;
+  color: #ffe9a0;
+}
+
+/* Version history: chips that use fixed light pastels in light mode, and accent-on-accent-soft pairs
+   that only reach ~3.4:1 against the dark palette. */
+:root[data-theme='dark'] :is(.hp-chip.r-image-edit, .vp-chip.img, .doc-content .vp-badge) {
+  background: #1f3550;
+  color: #a9c8f5;
+}
+:root[data-theme='dark'] :is(.hp-chip.r-restore, .hp-chip.r-pre-restore) {
+  background: #3a3320;
+  color: #e3c46a;
+}
+:root[data-theme='dark'] .hp-chip.r-import {
+  background: #33284a;
+  color: #cdb4f2;
+}
+:root[data-theme='dark'] :is(.hp-chip.r-manual, .vp-chip.add) {
+  color: #cfe6ff;
+}
+:root[data-theme='dark'] .hp-chip.r-conflict,
+:root[data-theme='dark'] .vp-chip.rem {
+  color: #ffb3a3;
+}
+
+/* Links inside diff blocks: the accent blue on the tinted diff backgrounds needs a lighter tone. */
+:root[data-theme='dark'] .doc-content :is(.vb-added, .vb-removed) a {
+  color: #9cd0ff;
+}
